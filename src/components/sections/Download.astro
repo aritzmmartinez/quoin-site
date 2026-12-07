@@ -1,7 +1,7 @@
 ---
 import Rich from "../Rich.astro";
 import { useTranslations, type Locale } from "~/i18n";
-import { BETA_GROUP, DOCKER_RUN, links } from "~/lib/links";
+import { BETA_GROUP, DOCKER_COMPOSE, links } from "~/lib/links";
 
 interface Props {
   lang: Locale;
@@ -50,12 +50,15 @@ const d = t.download;
         <span class="text-sm font-normal text-muted">· {d.desktop.status}</span>
       </h3>
       <p class="m-0 max-w-270 text-base leading-relaxed text-body">
-        <Rich parts={d.desktop.body} />
+        <Rich parts={d.desktop.body} href={links.compose} />
       </p>
       <pre
         class="m-0 overflow-x-auto rounded-xl bg-surface px-4.5 py-4 font-mono text-[13px] leading-[1.7] text-body"
         tabindex="0"
-      ><code>{DOCKER_RUN}</code></pre>
+      ><code>{DOCKER_COMPOSE}</code></pre>
+      <p class="m-0 max-w-270 text-base leading-relaxed text-body">
+        <Rich parts={d.desktop.after} />
+      </p>
       <p class="m-0 flex flex-wrap gap-x-2 text-[15px]">
         <a class="link" href={links.dockerGuide}>
           {d.desktop.guide}

@@ -30,7 +30,7 @@ export const en: typeof es = {
   language: {
     label: "Language",
   },
-  desktopOnly: "On the computer · coming to the phone",
+  desktopOnly: "Only on the computer",
   hero: {
     titleA: "Understand your portfolio.",
     titleB: "Without handing over your data.",
@@ -43,12 +43,18 @@ export const en: typeof es = {
       { em: "Trade Republic" },
       " and ",
       { em: "Kraken" },
-      ". Works out Spanish income tax under the ",
+      ". Estimates Spanish income tax under the ",
       { em: "common regime" },
       ", ",
       { em: "Canary Islands" },
-      " included, and ",
+      " included, and the regional regimes of ",
       { em: "Bizkaia" },
+      ", ",
+      { em: "Gipuzkoa" },
+      ", ",
+      { em: "Álava" },
+      " and ",
+      { em: "Navarre" },
       ". Open source, AGPL‑3.0. Every figure on this page comes from a made-up portfolio.",
     ],
     missing: [
@@ -59,20 +65,23 @@ export const en: typeof es = {
   },
   phone: {
     label:
-      "Home screen of the Quoin app with a made-up portfolio: net worth of €17,304.82, allocation by asset class and largest holdings.",
+      "Home screen of the Quoin app with a made-up portfolio: net worth of €17,304.82, its history against what was put in, allocation by asset class and largest holdings.",
     title: "Home",
     synced: "Synced 2 min ago",
     netWorth: "Wealth",
     sinceStart: "since the start",
-    alert: "Physical gold is over your limit of",
+    ranges: ["1M", "6M", "1Y", "All"],
+    invested: "Invested",
+    unpriced: "2 positions with no price",
+    review: "Review",
     realized: "Realized 2026",
     taxEstimate: "Estimated tax 2026",
     allocation: "Allocation",
-    classes: ["Equities", "Bonds", "Commodities", "Crypto"],
+    classes: ["Equities", "Crypto", "Bonds", "Commodities"],
     topHoldings: "Largest positions",
     seeAll: "See portfolio",
     weight: "of the portfolio",
-    holdings: ["World fund", "US fund", "Physical gold"],
+    holdings: ["World fund", "Atlas Software"],
     tabs: ["Home", "Portfolio", "Analysis", "Settings"],
   },
   importing: {
@@ -92,9 +101,9 @@ export const en: typeof es = {
     title: "Reach tax season with the sums done.",
     body: "Gains and losses by FIFO lots, the loss that is deferred when you buy back within two months, crypto-to-crypto swaps and what you carry over from earlier years. Tap a figure to see which transactions it comes from.",
     income:
-      "Savings income goes into the savings base alongside the gains: interest, dividends (with Bizkaia's €1,500 exemption) and Trade Republic's Saveback.",
+      "Savings income goes into the savings base alongside the gains: interest, dividends, with the Basque territories' exemption, and Trade Republic's Saveback.",
     regimes:
-      "Spain's common regime (Canary Islands included) and Bizkaia's own regime. Gipuzkoa, Álava and Navarre, not yet. It's an estimate to prepare your return, not tax advice.",
+      "Spain's common regime, Canary Islands included, and the regional regimes of Bizkaia, Gipuzkoa, Álava and Navarre. In the three Basque territories, the cost of what was bought in earlier years is updated with their coefficients. It's an estimate to prepare your return, not tax advice.",
     year: "Tax year 2026",
     regime: "Common regime",
     sale: "Sale",
@@ -109,11 +118,13 @@ export const en: typeof es = {
     body: "If you also use Quoin on your computer, the phone syncs with it over your home Wi‑Fi: you scan a QR code once and the data travels encrypted, without going through the internet.",
     openSource:
       "And you don't have to take our word for it: the code is open, under the AGPL‑3.0 licence.",
+    device:
+      "On the phone you can hide amounts and ask for your fingerprint, face or screen lock when the app opens. From Android 13, Recents shows a blank card.",
     policy: "Privacy policy",
     items: [
       "It doesn't ask for an account, an email or a password.",
       "It doesn't upload your portfolio to any server. There is no server.",
-      "It doesn't connect to your broker.",
+      "It doesn't sign in to your broker account.",
       "It has no ads, no analytics and no crash reports.",
       "It doesn't tell you what to buy.",
     ],
@@ -151,9 +162,14 @@ export const en: typeof es = {
       title: "Computer",
       status: "free",
       body: [
-        "With Docker, on your machine. Then open ",
+        "With Docker Compose, on your machine. Download ",
+        { link: "compose.yaml" },
+        " into an empty folder and start it from there:",
+      ],
+      after: [
+        "Then open ",
         { code: "localhost:3000" },
-        " in your browser.",
+        " in your browser. Port 3443 is the one the phone syncs through.",
       ],
       guide: "Installation guide",
       hub: "Docker Hub",
@@ -166,7 +182,7 @@ export const en: typeof es = {
         q: "Where do prices come from?",
         a: [
           { strong: "On the phone, without a computer:" },
-          " each holding is shown at the price of your last transaction. ",
+          " crypto, with Kraken's public prices if you turn them on in Settings. Everything else has no market price: it is shown at what it cost, and the app says so. ",
           { strong: "On the phone, with a computer:" },
           " the prices the computer downloads reach the phone when they sync. ",
           { strong: "On the computer:" },
@@ -184,7 +200,7 @@ export const en: typeof es = {
       {
         q: "Is it any use if I don't live in Bizkaia?",
         a: [
-          "Yes, if you pay tax under Spain's common regime, Canary Islands included. Gipuzkoa, Álava and Navarre, not yet.",
+          "Yes: it also estimates Spain's common regime, Canary Islands included, and the regional regimes of Gipuzkoa, Álava and Navarre. You choose your residence in Settings. The Ceuta and Melilla deduction is not calculated.",
         ],
       },
       {
@@ -233,7 +249,7 @@ export const en: typeof es = {
   privacyPage: {
     title: "Privacy policy · Quoin",
     description:
-      "What data leaves your phone with Quoin, where it goes and why: the ECB and your own computer. No account, no analytics, no cloud.",
+      "What data leaves your phone with Quoin, where it goes and why: the ECB, Kraken if you turn it on, and your own computer. No account, no analytics, no cloud.",
     heading: "Privacy",
     updated: "Updated on",
     toc: "Sections",

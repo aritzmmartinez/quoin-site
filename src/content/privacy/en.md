@@ -1,5 +1,5 @@
 ---
-updated: 2026-11-24
+updated: 2026-12-07 # TODO: release day
 summary: Quoin does not collect your data. There is no account, no analytics and no advertising, and your portfolio is never sent to a Quoin server, because there isn't one.
 summaryMuted: What follows explains the few connections it does make, and why.
 ---
@@ -18,20 +18,33 @@ The transactions you import, your holdings and your settings are kept in a datab
 
 ### What leaves the phone
 
-The app connects directly to these two destinations, without going through any Quoin server. Nothing else: no analytics, no crash reports, no accounts.
+The app connects directly to these destinations, without going through any Quoin server. Nothing else: no accounts, no analytics, no ads, no crash reports.
 
-| Destination                    | What for                                                                             | What it receives                                                                   |
-| ------------------------------ | ------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------- |
-| European Central Bank          | Exchange rates, to value each transaction in another currency at the rate of its day | The currency code and the missing dates. Nothing about your portfolio or about you |
-| Your computer, on your network | Syncing with Quoin, if you pair it                                                   | Your portfolio, encrypted, without leaving your local network                      |
+| Destination                    | What for                                                                             | What it receives                                                                                                              |
+| ------------------------------ | ------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------- |
+| European Central Bank          | Exchange rates, to value each transaction in another currency at the rate of its day | The currency code and the missing dates. Nothing about your portfolio or about you                                            |
+| Kraken, only if you turn it on | Prices of your crypto without a computer                                             | The pair name, such as BTC/EUR, and from when it wants the closes. No quantity, transaction or other detail of your portfolio |
+| Your computer, on your network | Syncing with Quoin, if you pair it                                                   | Your portfolio, encrypted, without leaving your local network                                                                 |
 
-As with any internet connection, the ECB receives the phone's IP address and handles it under its own terms.
+As with any internet connection, the ECB and Kraken receive the phone's IP address and handle it under their own terms. From the pairs it asks for, Kraken can infer which crypto assets you hold.
+
+### Kraken prices
+
+They are off by default. Settings → Crypto prices explains the above before you turn them on, and turning them off deletes every price that came from Kraken. Those prices stay on the phone and are never sent to your computer.
 
 ### Syncing with your computer
 
-If you pair the phone with Quoin on your computer by scanning a QR code, the two sync only within your local network, over HTTPS with the computer's certificate pinned: the QR code carries its fingerprint and the phone talks to no other machine. Before accepting the phone, the computer shows you a six-digit code to compare, and you can revoke it whenever you like.
+If you pair the phone with Quoin on your own computer by scanning a QR code, the two sync only within your local network, over HTTPS with the computer's certificate pinned: the QR code carries its fingerprint and the phone talks to no other machine. Before accepting the phone, the computer shows you a six-digit code to compare, and you can revoke it whenever you like.
 
 If your computer changes address and you ask to sync, the phone looks for it only on your own network, never outside it, over mobile data or a VPN. It only sends anything to a machine presenting the certificate of a computer already paired, and never your portfolio during that search.
+
+### Hidden amounts, lock and Recents
+
+All three are in Settings → Privacy, off by default. They are preferences of the phone: they are neither synced nor sent.
+
+- **Hide amounts** replaces with `•••` whatever reveals the size of your portfolio. Prices and percentages stay visible.
+- **The lock** asks for the phone's own unlock (fingerprint, face, PIN, pattern or password) when the app opens and when you return to it. Android checks it: the app only receives a yes or a no, and never sees, stores or sends biometric data or the code.
+- **In Recents**, from Android 13, a blank card is shown instead of your portfolio. On earlier versions the last screen is shown. Screenshots are still allowed.
 
 ### Android backup
 
@@ -39,7 +52,7 @@ If you have Google backup turned on, your portfolio is included in it, end-to-en
 
 ### Permissions
 
-The app uses the internet for the two destinations above, and the camera only to read the pairing QR code, which is processed on the phone, offline and without storing any image. The app does not ask for your location, your contacts or general access to your files: you pick the CSV files with Android's file picker.
+The app uses the internet for the destinations above, and the camera only to read the pairing QR code, which is processed on the phone, offline and without storing any image. Android asks for camera permission at that moment, and it is not needed to install the app. The biometric permission is granted by Android without asking and is used only if you turn on the lock. The app does not ask for your location, your contacts or general access to your files: you pick the CSV files with Android's file picker.
 
 ### How to delete your data
 
@@ -55,7 +68,7 @@ It runs on your own machine and keeps its data there. Backups and access are up 
 
 ## This website
 
-It is hosted on Cloudflare, which handles each visitor's IP address to serve the page and protect it from abuse, under its own privacy policy. This site uses no cookies, no analytics and no third-party scripts. The theme you choose is kept only in your browser.
+It is hosted on Cloudflare, which handles each visitor's IP address to serve the page and protect it from abuse, under its own privacy policy. If a page fails to load, your browser may send Cloudflare a technical report of the error (Network Error Logging), with no data about what you see. This site uses no cookies, no analytics and no third-party scripts, and its fonts are served from here. The language is chosen from your browser's, without storing it. The theme you choose is kept only in your browser, in its local storage.
 
 Links to GitHub or Docker Hub take you to services with their own privacy policies.
 

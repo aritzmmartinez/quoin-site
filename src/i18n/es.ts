@@ -28,7 +28,7 @@ export const es = {
   language: {
     label: "Idioma",
   },
-  desktopOnly: "En el ordenador · llegará al móvil",
+  desktopOnly: "Solo en el ordenador",
   hero: {
     titleA: "Entiende tu cartera.",
     titleB: "Sin entregar tus datos.",
@@ -41,32 +41,41 @@ export const es = {
       { em: "Trade Republic" },
       " y ",
       { em: "Kraken" },
-      ". Calcula el IRPF del ",
+      ". Estima el IRPF del ",
       { em: "régimen común" },
       ", ",
       { em: "Canarias" },
-      " incluida, y de ",
+      " incluida, y de los regímenes forales de ",
       { em: "Bizkaia" },
+      ", ",
+      { em: "Gipuzkoa" },
+      ", ",
+      { em: "Álava" },
+      " y ",
+      { em: "Navarra" },
       ". Código abierto, AGPL‑3.0. Las cifras de esta página son de una cartera inventada.",
     ],
     missing: ["¿Falta tu broker? ", { link: "Pídelo en GitHub" }, "."],
   },
   phone: {
     label:
-      "Pantalla de inicio de la app de Quoin con una cartera inventada: patrimonio de 17.304,82 €, distribución por tipo de activo y mayores posiciones.",
+      "Pantalla de inicio de la app de Quoin con una cartera inventada: patrimonio de 17.304,82 €, su evolución frente a lo aportado, distribución por tipo de activo y mayores posiciones.",
     title: "Inicio",
     synced: "Sincronizado hace 2 min",
     netWorth: "Patrimonio",
     sinceStart: "desde el inicio",
-    alert: "Oro físico supera tu límite del",
+    ranges: ["1M", "6M", "1A", "Todo"],
+    invested: "Aportado",
+    unpriced: "2 posiciones sin precio",
+    review: "Revisar",
     realized: "Realizado 2026",
     taxEstimate: "Impuesto estimado 2026",
     allocation: "Distribución",
-    classes: ["Renta variable", "Bonos", "Materias primas", "Cripto"],
+    classes: ["Renta variable", "Cripto", "Bonos", "Materias primas"],
     topHoldings: "Mayores posiciones",
     seeAll: "Ver cartera",
     weight: "de la cartera",
-    holdings: ["Fondo mundial", "Fondo EE. UU.", "Oro físico"],
+    holdings: ["Fondo mundial", "Atlas Software"],
     tabs: ["Inicio", "Cartera", "Análisis", "Ajustes"],
   },
   importing: {
@@ -86,9 +95,9 @@ export const es = {
     title: "Llegas a la renta con las cuentas hechas.",
     body: "Ganancias y pérdidas por lotes FIFO, la pérdida que se aplaza cuando recompras en dos meses, las permutas entre criptos y lo que arrastras de otros años. Toca una cifra y ves de qué operaciones sale.",
     income:
-      "En la base del ahorro, junto a las ganancias, entran también los rendimientos: intereses, dividendos (con la exención de 1.500 € en Bizkaia) y el saveback de Trade Republic.",
+      "En la base del ahorro, junto a las ganancias, entran también los rendimientos: intereses, dividendos, con la exención de los territorios vascos, y el saveback de Trade Republic.",
     regimes:
-      "Régimen común (Canarias incluida) y foral de Bizkaia. Gipuzkoa, Álava y Navarra, todavía no. Es una estimación para preparar la declaración, no asesoramiento fiscal.",
+      "Régimen común, Canarias incluida, y los forales de Bizkaia, Gipuzkoa, Álava y Navarra. En los tres vascos, el coste de lo comprado en años anteriores se actualiza con sus coeficientes. Es una estimación para preparar la declaración, no asesoramiento fiscal.",
     year: "Ejercicio 2026",
     regime: "Régimen común",
     sale: "Venta",
@@ -103,11 +112,13 @@ export const es = {
     body: "Si usas Quoin también en el ordenador, el móvil se sincroniza con él por el Wi‑Fi de casa: escaneas un QR una vez y los datos viajan cifrados, sin pasar por internet.",
     openSource:
       "Y no tienes que creerlo: el código es abierto, bajo licencia AGPL‑3.0.",
+    device:
+      "En el móvil puedes ocultar los importes y pedir la huella, la cara o el bloqueo de pantalla al abrir la app. En Recientes, desde Android 13, se ve una tarjeta en blanco.",
     policy: "Política de privacidad",
     items: [
       "No te pide cuenta, correo ni contraseña.",
       "No sube tu cartera a ningún servidor. No hay servidor.",
-      "No se conecta a tu broker.",
+      "No entra en tu cuenta del broker.",
       "No lleva anuncios, analítica ni informes de errores.",
       "No te dice qué comprar.",
     ],
@@ -146,9 +157,14 @@ export const es = {
       title: "Ordenador",
       status: "gratis",
       body: [
-        "Con Docker, en tu equipo. Luego abres ",
+        "Con Docker Compose, en tu equipo. Descarga ",
+        { link: "compose.yaml" },
+        " en una carpeta vacía y arráncalo desde ella:",
+      ],
+      after: [
+        "Luego abres ",
         { code: "localhost:3000" },
-        " en el navegador.",
+        " en el navegador. El puerto 3443 es el de la sincronización con el móvil.",
       ],
       guide: "Guía de instalación",
       hub: "Docker Hub",
@@ -161,7 +177,7 @@ export const es = {
         q: "¿De dónde salen los precios?",
         a: [
           { strong: "En el móvil, sin ordenador:" },
-          " cada valor se muestra al precio de tu última operación. ",
+          " las criptomonedas, con los precios públicos de Kraken si lo activas en Ajustes. Lo demás no tiene precio de mercado: se muestra por lo que costó, y la app lo avisa. ",
           { strong: "En el móvil, con ordenador:" },
           " los precios que descarga el ordenador llegan al móvil al sincronizar. ",
           { strong: "En el ordenador:" },
@@ -179,7 +195,7 @@ export const es = {
       {
         q: "¿Sirve si no vivo en Bizkaia?",
         a: [
-          "Sí, si tributas en régimen común, también en Canarias. Gipuzkoa, Álava y Navarra, todavía no.",
+          "Sí: también estima el régimen común, Canarias incluida, y los forales de Gipuzkoa, Álava y Navarra. Eliges tu residencia en Ajustes. La deducción de Ceuta y Melilla no se calcula.",
         ],
       },
       {
@@ -228,7 +244,7 @@ export const es = {
   privacyPage: {
     title: "Política de privacidad · Quoin",
     description:
-      "Qué datos salen del móvil con Quoin, a dónde y por qué: el BCE y tu propio ordenador. Sin cuenta, sin analítica y sin nube.",
+      "Qué datos salen del móvil con Quoin, a dónde y por qué: el BCE, Kraken si lo activas y tu propio ordenador. Sin cuenta, sin analítica y sin nube.",
     heading: "Privacidad",
     updated: "Actualizada el",
     toc: "Secciones",
