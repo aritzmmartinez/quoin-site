@@ -65,24 +65,7 @@ export const en: typeof es = {
   },
   phone: {
     label:
-      "Home screen of the Quoin app with a made-up portfolio: net worth of €17,304.82, its history against what was put in, allocation by asset class and largest holdings.",
-    title: "Home",
-    synced: "Synced 2 min ago",
-    netWorth: "Wealth",
-    sinceStart: "since the start",
-    ranges: ["1M", "6M", "1Y", "All"],
-    invested: "Invested",
-    unpriced: "2 positions with no price",
-    review: "Review",
-    realized: "Realized 2026",
-    taxEstimate: "Estimated tax 2026",
-    allocation: "Allocation",
-    classes: ["Equities", "Crypto", "Bonds", "Commodities"],
-    topHoldings: "Largest positions",
-    seeAll: "See portfolio",
-    weight: "of the portfolio",
-    holdings: ["World fund", "Atlas Software"],
-    tabs: ["Home", "Portfolio", "Analysis", "Settings"],
+      "Home screen of the Quoin app with a made-up portfolio: wealth of €9,747.50, its history against what was put in, and the realized result and estimated tax for 2026.",
   },
   importing: {
     title: "This is what importing a Trade Republic file looks like:",
@@ -151,7 +134,7 @@ export const en: typeof es = {
       title: "Android",
       status: "closed beta, coming soon",
       body: "Works on its own, no computer needed. When the closed beta opens on Google Play, the link to join will be here.",
-      statusOpen: "closed beta open",
+      statusOpen: "closed beta now open",
       bodyOpen: [
         "Works on its own, no computer needed. ",
         { link: "Join the closed beta" },
@@ -210,25 +193,36 @@ export const en: typeof es = {
         ],
         aOpen: [
           "Before it can be published, Google asks for at least 12 people to test it for 14 days in a closed beta, and it's open now: ",
-          { link: "join the testers group" },
+          { link: "here’s how to join" },
           ".",
         ],
       },
       {
         q: "How much does it cost?",
         a: [
-          "The computer version is free. The app will have no ads, and we'll announce its price before launch.",
+          "Nothing. The computer version and the app are both free, with no ads.",
         ],
       },
     ],
   },
   beta: {
     title: "I need twelve people to test it.",
-    body: "The Android closed beta is open on Google Play. You need a Google account and an Android phone.",
-    join: "Join the beta",
+    body: "The Android closed beta is open on Google Play. You need a Google account and an Android phone, and getting in takes two steps.",
+    steps: [
+      { href: "group", label: "Join the testers group", cta: "Join the group" },
+      {
+        href: "optIn",
+        label: "Turn on the beta in Google Play",
+        cta: "Turn on the beta",
+      },
+    ],
+    notes: [
+      "Use the same Google account for both steps and on your phone.",
+      "Keep the app installed for at least 14 days: Google requires it before the app can be published.",
+    ],
   },
   footer: {
-    madeBy: "Made in Bilbao by Aritz Martínez. Open source under AGPL‑3.0.",
+    madeBy: "Open source under AGPL‑3.0.",
     repo: "GitHub",
     changelog: "What's new",
     privacy: "Privacy",

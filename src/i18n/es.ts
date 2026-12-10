@@ -59,24 +59,7 @@ export const es = {
   },
   phone: {
     label:
-      "Pantalla de inicio de la app de Quoin con una cartera inventada: patrimonio de 17.304,82 €, su evolución frente a lo aportado, distribución por tipo de activo y mayores posiciones.",
-    title: "Inicio",
-    synced: "Sincronizado hace 2 min",
-    netWorth: "Patrimonio",
-    sinceStart: "desde el inicio",
-    ranges: ["1M", "6M", "1A", "Todo"],
-    invested: "Aportado",
-    unpriced: "2 posiciones sin precio",
-    review: "Revisar",
-    realized: "Realizado 2026",
-    taxEstimate: "Impuesto estimado 2026",
-    allocation: "Distribución",
-    classes: ["Renta variable", "Cripto", "Bonos", "Materias primas"],
-    topHoldings: "Mayores posiciones",
-    seeAll: "Ver cartera",
-    weight: "de la cartera",
-    holdings: ["Fondo mundial", "Atlas Software"],
-    tabs: ["Inicio", "Cartera", "Análisis", "Ajustes"],
+      "Pantalla de inicio de la app de Quoin con una cartera inventada: patrimonio de 9.747,50 €, su evolución frente a lo aportado, lo realizado y el impuesto estimado de 2026.",
   },
   importing: {
     title: "Así se ve importar un fichero de Trade Republic:",
@@ -146,7 +129,7 @@ export const es = {
       title: "Android",
       status: "beta cerrada, próximamente",
       body: "Funciona sola, sin ordenador. Cuando abra la beta cerrada en Google Play, aquí tendrás el enlace para unirte.",
-      statusOpen: "beta cerrada abierta",
+      statusOpen: "beta cerrada en marcha",
       bodyOpen: [
         "Funciona sola, sin ordenador. ",
         { link: "Únete a la beta cerrada" },
@@ -205,25 +188,40 @@ export const es = {
         ],
         aOpen: [
           "Antes de publicarla, Google pide que al menos 12 personas la prueben durante 14 días en una beta cerrada, y ya está abierta: ",
-          { link: "únete al grupo de testers" },
+          { link: "así te unes" },
           ".",
         ],
       },
       {
         q: "¿Cuánto cuesta?",
         a: [
-          "La versión de ordenador es gratuita. La app no tendrá anuncios, y su precio lo diremos antes del lanzamiento.",
+          "Nada. La versión de ordenador y la app son gratuitas y no llevan anuncios.",
         ],
       },
     ],
   },
   beta: {
     title: "Necesito doce personas que la prueben.",
-    body: "La beta cerrada de Android está abierta en Google Play. Necesitas una cuenta de Google y un móvil Android.",
-    join: "Unirme a la beta",
+    body: "La beta cerrada de Android está abierta en Google Play. Necesitas una cuenta de Google y un móvil Android, y entrar lleva dos pasos.",
+    steps: [
+      {
+        href: "group" as const,
+        label: "Únete al grupo de testers",
+        cta: "Unirme al grupo",
+      },
+      {
+        href: "optIn" as const,
+        label: "Activa la beta en Google Play",
+        cta: "Activar la beta",
+      },
+    ],
+    notes: [
+      "Usa la misma cuenta de Google en los dos pasos y en tu móvil.",
+      "Mantén la app instalada al menos 14 días: Google lo exige para publicarla.",
+    ],
   },
   footer: {
-    madeBy: "Hecho en Bilbao por Aritz Martínez. Código abierto bajo AGPL‑3.0.",
+    madeBy: "Código abierto bajo AGPL‑3.0.",
     repo: "GitHub",
     changelog: "Novedades",
     privacy: "Privacidad",

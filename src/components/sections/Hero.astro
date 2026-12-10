@@ -3,7 +3,7 @@ import PillButton from "../PillButton.astro";
 import PhoneMockup from "../PhoneMockup.astro";
 import Rich from "../Rich.astro";
 import { useTranslations, type Locale } from "~/i18n";
-import { BETA_GROUP, links } from "~/lib/links";
+import { BETA, links } from "~/lib/links";
 
 interface Props {
   lang: Locale;
@@ -32,8 +32,8 @@ const t = useTranslations(lang);
         {t.hero.primary}
       </PillButton>
       <p class="m-0 text-[15px] text-muted">
-        {BETA_GROUP ? (
-          <Rich parts={t.hero.androidOpen} href={BETA_GROUP} />
+        {BETA ? (
+          <Rich parts={t.hero.androidOpen} href="#beta" />
         ) : (
           t.hero.android
         )}

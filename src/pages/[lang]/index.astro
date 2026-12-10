@@ -10,7 +10,7 @@ import Desktop from "~/components/sections/Desktop.astro";
 import Download from "~/components/sections/Download.astro";
 import Faq from "~/components/sections/Faq.astro";
 import Beta from "~/components/sections/Beta.astro";
-import { BETA_GROUP } from "~/lib/links";
+import { BETA } from "~/lib/links";
 import { localeStaticPaths, useTranslations, type Locale } from "~/i18n";
 
 export const getStaticPaths = localeStaticPaths;
@@ -34,7 +34,7 @@ const t = useTranslations(lang);
     <Desktop lang={lang} />
     <Download lang={lang} />
     <Faq lang={lang} />
-    {BETA_GROUP && <Beta lang={lang} href={BETA_GROUP} />}
+    {BETA && <Beta lang={lang} beta={BETA} />}
   </main>
   <SiteFooter lang={lang} path="" />
 </BaseLayout>

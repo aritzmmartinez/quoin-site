@@ -1,5 +1,5 @@
 ---
-updated: 2026-12-07 # TODO: día de la release
+updated: 2026-12-09
 summary: Quoin no recoge tus datos. No hay cuenta, analítica ni publicidad, y tu cartera no se envía a ningún servidor de Quoin, porque no existe.
 summaryMuted: Lo que sigue explica las pocas conexiones que sí hace y por qué.
 ---

@@ -13,7 +13,11 @@ export const links = {
 export const DOCKER_COMPOSE = `mkdir backups
 docker compose up -d`;
 
-// Google Group that grants access to the Android closed beta. While it is
-// null the Beta section is not rendered and the Hero, Download and FAQ say
-// the beta is coming soon; set the URL to switch them all to "open".
-export const BETA_GROUP: string | null = null;
+// Android closed beta: join the Google Group, then opt in on Google Play.
+// While it is null the Beta section is not rendered and the Hero, Download
+// and FAQ say the beta is coming soon; set it to switch them all to "open",
+// pointing at #beta so everyone sees both steps.
+export const BETA: { group: string; optIn: string } | null = {
+  group: "https://groups.google.com/g/quoin-beta",
+  optIn: "https://play.google.com/apps/testing/dev.aritzmmartinez.quoin",
+};

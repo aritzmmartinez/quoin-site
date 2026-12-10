@@ -1,5 +1,5 @@
 ---
-updated: 2026-12-07 # TODO: release day
+updated: 2026-12-09
 summary: Quoin does not collect your data. There is no account, no analytics and no advertising, and your portfolio is never sent to a Quoin server, because there isn't one.
 summaryMuted: What follows explains the few connections it does make, and why.
 ---

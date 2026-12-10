@@ -1,7 +1,7 @@
 ---
 import Rich from "../Rich.astro";
 import { useTranslations, type Locale } from "~/i18n";
-import { BETA_GROUP, DOCKER_COMPOSE, links } from "~/lib/links";
+import { BETA, DOCKER_COMPOSE, links } from "~/lib/links";
 
 interface Props {
   lang: Locale;
@@ -33,12 +33,12 @@ const d = t.download;
       <h3 class="m-0 text-[22px] font-semibold">
         {d.android.title}{" "}
         <span class="text-sm font-normal text-muted">
-          · {BETA_GROUP ? d.android.statusOpen : d.android.status}
+          · {BETA ? d.android.statusOpen : d.android.status}
         </span>
       </h3>
       <p class="m-0 max-w-270 text-base leading-relaxed text-body">
-        {BETA_GROUP ? (
-          <Rich parts={d.android.bodyOpen} href={BETA_GROUP} />
+        {BETA ? (
+          <Rich parts={d.android.bodyOpen} href="#beta" />
         ) : (
           d.android.body
         )}

@@ -2,7 +2,7 @@
 import Section from "../Section.astro";
 import Rich from "../Rich.astro";
 import { useTranslations, type Locale } from "~/i18n";
-import { BETA_GROUP, links } from "~/lib/links";
+import { BETA, links } from "~/lib/links";
 
 interface Props {
   lang: Locale;
@@ -34,8 +34,8 @@ const t = useTranslations(lang);
           </svg>
         </summary>
         <p class="mt-0 mb-5 max-w-[640px] text-[15px] leading-relaxed text-body">
-          {BETA_GROUP && "aOpen" in item ? (
-            <Rich parts={item.aOpen} href={BETA_GROUP} />
+          {BETA && "aOpen" in item ? (
+            <Rich parts={item.aOpen} href="#beta" />
           ) : (
             <Rich parts={item.a} href={links.newIssue} />
           )}
