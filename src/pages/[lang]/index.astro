@@ -1,17 +1,18 @@
 ---
 import BaseLayout from "~/layouts/BaseLayout.astro";
-import SiteHeader from "~/components/SiteHeader.astro";
-import SiteFooter from "~/components/SiteFooter.astro";
-import Hero from "~/components/sections/Hero.astro";
-import Importing from "~/components/sections/Importing.astro";
-import Tax from "~/components/sections/Tax.astro";
-import Privacy from "~/components/sections/Privacy.astro";
-import Desktop from "~/components/sections/Desktop.astro";
-import Download from "~/components/sections/Download.astro";
-import Faq from "~/components/sections/Faq.astro";
-import Beta from "~/components/sections/Beta.astro";
-import { BETA } from "~/lib/links";
+import Nav from "~/components/landing/Nav.astro";
+import Hero from "~/components/landing/Hero.astro";
+import AppFrame from "~/components/landing/AppFrame.astro";
+import Import from "~/components/landing/Import.astro";
+import Tax from "~/components/landing/Tax.astro";
+import Privacy from "~/components/landing/Privacy.astro";
+import Desktop from "~/components/landing/Desktop.astro";
+import Download from "~/components/landing/Download.astro";
+import Faq from "~/components/landing/Faq.astro";
+import Closing from "~/components/landing/Closing.astro";
+import { ENTER_SCRIPT } from "~/lib/enter";
 import { localeStaticPaths, useTranslations, type Locale } from "~/i18n";
+import "~/styles/landing.css";
 
 export const getStaticPaths = localeStaticPaths;
 
@@ -22,19 +23,27 @@ const t = useTranslations(lang);
 <BaseLayout
   lang={lang}
   path=""
-  title={t.meta.title}
-  description={t.meta.description}
+  title={t.landing.title}
+  description={t.landing.description}
+  bodyClass="landing"
 >
-  <SiteHeader lang={lang} />
-  <main id="content">
+  <Fragment slot="head">
+    <meta name="theme-color" content="#0a0a0b" />
+    <script is:inline set:html={ENTER_SCRIPT} />
+  </Fragment>
+  <Nav lang={lang} />
+  <main id="top">
     <Hero lang={lang} />
-    <Importing lang={lang} />
+    <AppFrame lang={lang} />
+    <Import lang={lang} />
     <Tax lang={lang} />
     <Privacy lang={lang} />
     <Desktop lang={lang} />
-    <Download lang={lang} />
     <Faq lang={lang} />
-    {BETA && <Beta lang={lang} beta={BETA} />}
+    <Download lang={lang} />
   </main>
-  <SiteFooter lang={lang} path="" />
+  <Closing lang={lang} />
+  <script>
+    import "~/scripts/landing";
+  </script>
 </BaseLayout>

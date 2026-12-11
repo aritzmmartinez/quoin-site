@@ -1,0 +1,45 @@
+---
+import type { Locale } from "~/i18n";
+
+const SIZES = {
+  summary: [1440, 900],
+  portfolio: [1440, 900],
+  tax: [770, 374],
+  allocation: [700, 610],
+  "imp-drop": [610, 400],
+  "imp-preview": [610, 620],
+  "imp-moves": [625, 500],
+} as const;
+
+interface Props {
+  name: keyof typeof SIZES;
+  lang: Locale;
+  alt: string;
+  sizes: string;
+  eager?: boolean;
+  class?: string;
+}
+
+const { name, lang, alt, sizes, eager = false, class: cls } = Astro.props;
+const [w, h] = SIZES[name];
+const src = (theme: string, width: number) =>
+  `/web/${name}-${lang}-${theme}-${width}.webp`;
+const themes = ["dark", "light"] as const;
+---
+
+<div class:list={["shot", cls]}>
+  {themes.map((theme) => (
+    <img
+      class={`on-${theme}`}
+      src={src(theme, w)}
+      srcset={`${src(theme, w)} ${w}w, ${src(theme, w * 3)} ${w * 3}w`}
+      sizes={sizes}
+      width={w}
+      height={h}
+      alt={alt}
+      loading={eager && theme === "dark" ? "eager" : "lazy"}
+      fetchpriority={eager && theme === "dark" ? "high" : undefined}
+      decoding="async"
+    />
+  ))}
+</div>

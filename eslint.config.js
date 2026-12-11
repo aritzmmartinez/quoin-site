@@ -5,7 +5,17 @@ import astro from "eslint-plugin-astro";
 import jsxA11y from "eslint-plugin-jsx-a11y";
 
 export default defineConfig(
-  { ignores: ["dist/**", ".astro/**", "node_modules/**", "docs/design/**"] },
+  {
+    ignores: [
+      "dist/**",
+      ".claude/**",
+      ".impeccable/**",
+      ".astro/**",
+      "node_modules/**",
+      "docs/design/**",
+      ".taste-skill/**",
+    ],
+  },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   ...astro.configs.recommended,

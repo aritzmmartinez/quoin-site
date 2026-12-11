@@ -57,7 +57,7 @@ export default function LanguageMenu({ label, current, options }: Props) {
       <ul
         id={listId}
         hidden={!open}
-        className="border-border bg-surface absolute bottom-[calc(100%+8px)] left-0 m-0 flex min-w-50 list-none flex-col gap-0.5 rounded-2xl border p-1.5 shadow-[0_12px_32px_var(--color-shadow)]"
+        className="lang-menu__list border-border bg-surface absolute bottom-[calc(100%+8px)] left-0 m-0 flex min-w-50 list-none flex-col gap-0.5 rounded-2xl border p-1.5 shadow-[0_12px_32px_var(--color-shadow)]"
       >
         {options.map((o) => (
           <li key={o.code}>

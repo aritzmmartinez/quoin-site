@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@source not "../components/landing";
 @import "@fontsource-variable/geist";
 @import "@fontsource-variable/geist-mono";
 @import "./tokens.css";
@@ -22,6 +23,11 @@
     outline: 2px solid var(--color-accent);
     outline-offset: 3px;
     border-radius: 6px;
+  }
+
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-on-accent);
   }
 
   button:not(:disabled) {

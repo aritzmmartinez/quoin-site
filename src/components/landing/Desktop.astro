@@ -1,0 +1,40 @@
+---
+import Shot from "./Shot.astro";
+import { useTranslations, type Locale } from "~/i18n";
+import { links, external } from "~/lib/links";
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const d = t.landing.desktop;
+---
+
+<section id="desktop" aria-labelledby="desktop-h">
+  <div class="wrap">
+    <div class="grid">
+      <div class="span-5 stack-5">
+        <h2 id="desktop-h">{d.title}</h2>
+        <p class="t-lead">{d.body}</p>
+        <ul class="tax-facts">
+          {d.facts.map((f) => (
+            <li>{f}</li>
+          ))}
+        </ul>
+        <a class="link" href={links.dockerGuide} {...external}>
+          {d.link}
+        </a>
+      </div>
+      <div class="span-6 start-7">
+        <Shot
+          name="allocation"
+          lang={lang}
+          alt={d.label}
+          sizes="(min-width: 1024px) 620px, 100vw"
+        />
+      </div>
+    </div>
+  </div>
+</section>

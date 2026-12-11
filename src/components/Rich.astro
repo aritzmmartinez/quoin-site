@@ -1,4 +1,6 @@
 ---
+import { external, isExternal } from "~/lib/links";
+
 type Part =
   | string
   | { em: string }
@@ -30,7 +32,7 @@ const { parts, href } = Astro.props;
   ) : "n" in p ? (
     <span class="font-mono font-normal tabular-nums">{p.n}</span>
   ) : (
-    <a class="link" href={href}>
+    <a class="link" href={href} {...(href && isExternal(href) ? external : {})}>
       {p.link}
     </a>
   ),

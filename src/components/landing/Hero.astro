@@ -1,0 +1,71 @@
+---
+import Shot from "./Shot.astro";
+import { useTranslations, type Locale } from "~/i18n";
+import { links, external } from "~/lib/links";
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const h = t.landing.hero;
+const phone = (theme: "dark" | "light", w = 768) =>
+  `/phone/home-${lang}-${theme}-${w}.webp`;
+const phoneSet = (theme: "dark" | "light") =>
+  `${phone(theme)} 768w, ${phone(theme, 1080)} 1080w`;
+const phoneSizes = "(min-width: 1024px) 310px, 52vw";
+---
+
+<section class="hero" aria-labelledby="hero-h">
+  <div class="wrap">
+    <div class="hero__in">
+      <div class="hero__head">
+        <div>
+          <h1 id="hero-h">{h.title}</h1>
+          <p class="hero__lead">{h.lead}</p>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="#download">
+            {t.landing.nav.cta}
+          </a>
+          <a class="btn btn--secondary" href={links.repo} {...external}>
+            {h.code}
+          </a>
+        </div>
+      </div>
+      <div class="hero__stage">
+        <Shot
+          name="summary"
+          lang={lang}
+          alt={h.webAlt}
+          sizes="(min-width: 1024px) 1080px, 140vw"
+          eager
+          class="shots__web"
+        />
+        <div class="shot shots__phone">
+          <img
+            class="on-dark"
+            src={phone("dark")}
+            srcset={phoneSet("dark")}
+            sizes={phoneSizes}
+            alt={h.phoneAlt}
+            width="768"
+            height="1344"
+            fetchpriority="high"
+          />
+          <img
+            class="on-light"
+            src={phone("light")}
+            srcset={phoneSet("light")}
+            sizes={phoneSizes}
+            alt={h.phoneAlt}
+            width="768"
+            height="1344"
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

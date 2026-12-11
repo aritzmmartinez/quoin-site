@@ -1,0 +1,39 @@
+---
+import Shot from "./Shot.astro";
+import { useTranslations, type Locale } from "~/i18n";
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const x = t.landing.tax;
+---
+
+<section class="ground-surface" id="tax" aria-labelledby="tax-h">
+  <div class="wrap">
+    <div class="grid">
+      <div class="span-5 stack-5">
+        <h2 id="tax-h">{x.title}</h2>
+        <p class="t-lead">{x.body}</p>
+        <ul class="tax-facts">
+          {x.facts.map((f) => (
+            <li>{f}</li>
+          ))}
+        </ul>
+        <a class="link" href="#faq">
+          {x.link}
+        </a>
+      </div>
+      <div class="span-6 start-7">
+        <Shot
+          name="tax"
+          lang={lang}
+          alt={x.label}
+          sizes="(min-width: 1024px) 700px, 100vw"
+        />
+      </div>
+    </div>
+  </div>
+</section>

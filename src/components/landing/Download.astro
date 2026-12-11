@@ -1,0 +1,119 @@
+---
+import Rich from "../Rich.astro";
+import { useTranslations, type Locale } from "~/i18n";
+import { BETA, DOCKER_COMPOSE, links, external } from "~/lib/links";
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const d = t.landing.download;
+const beta = BETA;
+---
+
+<section id="download" aria-labelledby="download-h">
+  <div class="wrap">
+    <div class="grid dl-head">
+      <h2 class="span-5" id="download-h">
+        {d.title}
+      </h2>
+      <div class="span-6 start-7 stack-4">
+        <p class="t-lead">{d.body}</p>
+        <a class="link" href={links.changelog} {...external}>
+          {d.changelog}
+        </a>
+      </div>
+    </div>
+    <div class="grid grid--top dl-plans">
+      <article class="dl-card span-6">
+        <div class="dl-card__top">
+          <img
+            class="dl-card__icon"
+            src="/icons/docker.svg"
+            alt=""
+            loading="lazy"
+            width="44"
+            height="32"
+          />
+          <span class="badge">{d.desktop.price}</span>
+        </div>
+        <div class="dl-card__name">
+          <h3>{d.desktop.name}</h3>
+          <p>{d.desktop.who}</p>
+        </div>
+        <div class="dl-card__actions">
+          <a class="btn btn--primary" href={links.compose} {...external}>
+            {d.desktop.button}
+          </a>
+          <a class="link" href={links.dockerHub} {...external}>
+            {d.desktop.hub}
+          </a>
+        </div>
+        <details class="dl-more">
+          <summary>{d.desktop.more}</summary>
+          <div class="dl-more__body">
+            <p>{d.desktop.start}</p>
+            <pre
+              class="dl-code"
+              tabindex="0"
+            ><code>{DOCKER_COMPOSE}</code></pre>
+            <p>
+              <Rich parts={d.desktop.after} />
+            </p>
+          </div>
+        </details>
+      </article>
+      <article class="dl-card span-6" id="beta">
+        <div class="dl-card__top">
+          <img
+            class="dl-card__icon"
+            src="/icons/android.svg"
+            alt=""
+            loading="lazy"
+            width="44"
+            height="26"
+          />
+          <span class="badge">{d.android.price}</span>
+        </div>
+        <div class="dl-card__name">
+          <h3>{d.android.name}</h3>
+          <p>{d.android.who}</p>
+        </div>
+        {beta ? (
+          <>
+            <div class="dl-card__actions">
+              {d.android.steps.map((step, i) => (
+                <a
+                  class:list={[
+                    "btn",
+                    i === 0 ? "btn--primary" : "btn--secondary",
+                  ]}
+                  href={beta[step.href]}
+                  {...external}
+                >
+                  {step.cta}
+                </a>
+              ))}
+            </div>
+            <details class="dl-more">
+              <summary>{d.android.more}</summary>
+              <div class="dl-more__body">
+                <ol class="dl-flow">
+                  {d.android.steps.map((step) => (
+                    <li>{step.text}</li>
+                  ))}
+                  <li>{d.android.install}</li>
+                </ol>
+                <p>{d.android.notes[0]}</p>
+              </div>
+            </details>
+          </>
+        ) : (
+          <p>{d.android.soon}</p>
+        )}
+      </article>
+    </div>
+  </div>
+</section>

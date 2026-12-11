@@ -10,6 +10,7 @@ import {
   NOT_FOUND_LANG_SCRIPT,
 } from "./src/lib/locale-redirect";
 import { buildStyles } from "number-flow/csp";
+import { ENTER_SCRIPT } from "./src/lib/enter";
 
 const sha256 = (source: string) =>
   `sha256-${createHash("sha256").update(source).digest("base64")}` as const;
@@ -32,6 +33,7 @@ export default defineConfig({
           sha256(THEME_SCRIPT),
           sha256(LOCALE_REDIRECT_SCRIPT),
           sha256(NOT_FOUND_LANG_SCRIPT),
+          sha256(ENTER_SCRIPT),
         ],
       },
     },

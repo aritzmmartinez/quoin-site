@@ -12,11 +12,11 @@ const { variant = "primary", size = "md", class: extra, ...rest } = Astro.props;
 
 <a
   class:list={[
-    "inline-flex items-center justify-center gap-2 rounded-full font-semibold no-underline transition-opacity hover:opacity-85",
+    "inline-flex items-center justify-center gap-2 rounded-full font-semibold no-underline transition-[opacity,scale] duration-150 ease-out hover:opacity-85 active:scale-[0.97]",
     size === "lg" ? "min-h-12.5 px-6 text-[15px]" : "min-h-10 px-4 text-sm",
     variant === "primary"
       ? "bg-accent text-on-accent"
-      : "border border-border text-text",
+      : "border border-border-strong text-text",
     extra,
   ]}
   {...rest}

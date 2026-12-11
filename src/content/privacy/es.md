@@ -83,7 +83,7 @@ Lo que la app hace con tu cartera ocurre en tu móvil y en tu ordenador: no reci
 
 ## Tus derechos
 
-Puedes pedir acceso, rectificación, supresión, oposición, limitación o portabilidad de tus datos escribiendo a [quoin@aritzmmartinez.dev](mailto:quoin@aritzmmartinez.dev). Si crees que no se han respetado, puedes reclamar ante la Agencia Española de Protección de Datos, en [aepd.es](https://www.aepd.es).
+Puedes pedir acceso, rectificación, supresión, oposición, limitación o portabilidad de tus datos escribiendo a [quoin@aritzmmartinez.dev](mailto:quoin@aritzmmartinez.dev). Si crees que no se han respetado, puedes reclamar ante la Agencia Española de Protección de Datos, en <a href="https://www.aepd.es" target="_blank" rel="noopener noreferrer">aepd.es</a>.
 
 ## Menores
 

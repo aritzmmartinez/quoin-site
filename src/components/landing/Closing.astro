@@ -1,0 +1,77 @@
+---
+import Logo from "../Logo.astro";
+import LanguageMenu from "~/islands/LanguageMenu";
+import { locales, useTranslations, type Locale } from "~/i18n";
+import { links, external, isExternal } from "~/lib/links";
+
+interface Props {
+  lang: Locale;
+  base?: string;
+  path?: string;
+}
+
+const { lang, base = "", path = "" } = Astro.props;
+const t = useTranslations(lang);
+const l = t.landing;
+const languageOptions = locales.map((code) => ({
+  code,
+  name: useTranslations(code).langName,
+  href: `/${code}${path}`,
+}));
+const hrefFor = (href: string) =>
+  href.startsWith("#")
+    ? `${base}${href}`
+    : href.startsWith("/")
+      ? `/${lang}${href}`
+      : (links[href as keyof typeof links] ?? href);
+---
+
+<footer class="footer" id="contact">
+  <div class="wrap">
+    <div class="grid">
+      <div class="span-4 stack-4">
+        <a class="footer__brand" href={base || "#top"} aria-label={t.a11y.home}>
+          <Logo size={28} />
+          <span aria-hidden="true">Quoin</span>
+        </a>
+        <p class="footer__lede">{l.footer.lede}</p>
+      </div>
+      {l.footer.cols.map((col) => (
+        <div class="span-2 footer__col">
+          <h3>{col.head}</h3>
+          <ul>
+            {col.links.map((link) => (
+              <li>
+                <a
+                  href={hrefFor(link.href)}
+                  {...(isExternal(hrefFor(link.href)) ? external : {})}
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+    <div>
+      <div class="footer__bar">
+        <span>© 2026 Quoin · {t.footer.madeBy}</span>
+        <div class="footer__lang">
+          <LanguageMenu
+            client:idle
+            label={t.language.label}
+            current={lang}
+            options={languageOptions}
+          />
+        </div>
+      </div>
+      <div class="footer__notes">
+        <p>{l.footer.madeUp}</p>
+        <p>{t.footer.notAdvice}</p>
+        <p>{t.footer.notAffiliated}</p>
+        <p>{t.footer.trademarks}</p>
+      </div>
+    </div>
+  </div>
+</footer>

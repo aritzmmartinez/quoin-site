@@ -83,7 +83,7 @@ What the app does with your portfolio happens on your phone and your computer: I
 
 ## Your rights
 
-You can ask for access, rectification, erasure, objection, restriction or portability of your data by writing to [quoin@aritzmmartinez.dev](mailto:quoin@aritzmmartinez.dev). If you think they have not been respected, you can complain to the Spanish Data Protection Agency (AEPD) at [aepd.es](https://www.aepd.es).
+You can ask for access, rectification, erasure, objection, restriction or portability of your data by writing to [quoin@aritzmmartinez.dev](mailto:quoin@aritzmmartinez.dev). If you think they have not been respected, you can complain to the Spanish Data Protection Agency (AEPD) at <a href="https://www.aepd.es" target="_blank" rel="noopener noreferrer">aepd.es</a>.
 
 ## Children
 

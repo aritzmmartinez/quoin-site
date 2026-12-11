@@ -86,8 +86,8 @@ for (const [locale, t] of [
           letterSpacing: "-0.045em",
         },
         [
-          h("div", { display: "flex", color: TEXT }, t.hero.titleA),
-          h("div", { display: "flex", color: MUTED }, t.hero.titleB),
+          h("div", { display: "flex", color: TEXT }, t.meta.ogLines[0]),
+          h("div", { display: "flex", color: MUTED }, t.meta.ogLines[1]),
         ],
       ),
     ],
