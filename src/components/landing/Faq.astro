@@ -1,0 +1,41 @@
+---
+import Rich from "../Rich.astro";
+import { useTranslations, type Locale } from "~/i18n";
+import { BETA, links, external } from "~/lib/links";
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const f = t.landing.faq;
+---
+
+<section id="faq" aria-labelledby="faq-h">
+  <div class="wrap">
+    <div class="grid grid--top">
+      <div class="span-5 stack-4">
+        <h2 id="faq-h">{f.title}</h2>
+        <p class="t-lead">{f.body}</p>
+        <a class="link" href={links.newIssue} {...external}>
+          {f.link}
+        </a>
+      </div>
+      <div class="faq span-6 start-7">
+        {f.items.map((item) => (
+          <div class="faq__item">
+            <h3>{item.q}</h3>
+            <p>
+              {BETA && "aOpen" in item ? (
+                <Rich parts={item.aOpen} href="#beta" />
+              ) : (
+                <Rich parts={item.a} href={links.newIssue} />
+              )}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

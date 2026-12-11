@@ -2,3 +2,6 @@ dist
 .astro
 docs/design
 pnpm-lock.yaml
+.taste-skill
+.claude
+.impeccable

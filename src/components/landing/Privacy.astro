@@ -1,0 +1,43 @@
+---
+import { useTranslations, type Locale } from "~/i18n";
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const p = t.landing.privacy;
+---
+
+<section id="privacy" aria-labelledby="privacy-h">
+  <div class="wrap">
+    <div class="privacy-head">
+      <h2 id="privacy-h" class="privacy-type">
+        {p.title}
+      </h2>
+    </div>
+    <div class="grid privacy-body">
+      <ul class="rows span-5 privacy-rows">
+        {p.items.map((item) => (
+          <li>
+            <span class="rows__name">{item}</span>
+          </li>
+        ))}
+      </ul>
+      <div class="span-6 start-7 stack-5">
+        <ul class="rows privacy-does">
+          {p.does.map((d) => (
+            <li>
+              <span class="rows__name">{d.title}</span>
+              <p>{d.body}</p>
+            </li>
+          ))}
+        </ul>
+        <a class="link" href={`/${lang}/privacy`}>
+          {p.link}
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,60 @@
+---
+import Shot from "./Shot.astro";
+import { useTranslations, type Locale } from "~/i18n";
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const m = t.landing.import;
+const [s1, s2, s3] = m.steps;
+---
+
+<section id="import" aria-labelledby="import-h">
+  <div class="wrap">
+    <div class="chapters__text">
+      <h2 id="import-h">{m.title}</h2>
+      <ol class="chapters__steps">
+        <li class="chapters__step">
+          <h3>{s1?.title}</h3>
+          <p>{s1?.body}</p>
+          <figure class="chapters__visual" aria-hidden="true">
+            <Shot
+              name="imp-drop"
+              lang={lang}
+              alt=""
+              sizes="(min-width: 1024px) 620px, 100vw"
+            />
+          </figure>
+        </li>
+        <li class="chapters__step">
+          <h3>{s2?.title}</h3>
+          <p>{s2?.body}</p>
+          <figure class="chapters__visual" aria-hidden="true">
+            <Shot
+              name="imp-preview"
+              lang={lang}
+              alt=""
+              sizes="(min-width: 1024px) 620px, 100vw"
+            />
+          </figure>
+        </li>
+        <li class="chapters__step">
+          <h3>{s3?.title}</h3>
+          <p>{s3?.body}</p>
+          <figure class="chapters__visual" aria-hidden="true">
+            <Shot
+              name="imp-moves"
+              lang={lang}
+              alt=""
+              sizes="(min-width: 1024px) 620px, 100vw"
+            />
+          </figure>
+        </li>
+      </ol>
+    </div>
+    <div class="chapters__frame"></div>
+  </div>
+</section>

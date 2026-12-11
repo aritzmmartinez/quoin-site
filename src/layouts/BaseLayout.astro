@@ -8,9 +8,16 @@ interface Props {
   path: string;
   title: string;
   description: string;
+  bodyClass?: string;
 }
 
-const { lang, path, title, description } = Astro.props;
+const {
+  lang,
+  path,
+  title,
+  description,
+  bodyClass = "min-h-screen bg-bg text-text",
+} = Astro.props;
 const urlFor = (l: Locale) => new URL(`/${l}${path}`, Astro.site).href;
 const t = useTranslations(lang);
 const ogLocale = (l: Locale) => (l === "es" ? "es_ES" : "en_GB");
@@ -50,7 +57,7 @@ const ogImage = new URL(`/og/${lang}.png`, Astro.site).href;
     <meta name="twitter:card" content="summary_large_image" />
     <slot name="head" />
   </head>
-  <body class="min-h-screen bg-bg text-text">
+  <body class={bodyClass}>
     <slot />
   </body>
 </html>
